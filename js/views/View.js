@@ -28,6 +28,7 @@ class View {
 
         this.newMap = null;
         this.converging = null;
+        this.muting = false;
 
         this.mapPane = {'left': frame.left,
                         'top': frame.top,
@@ -85,6 +86,18 @@ class View {
                         'cy': this.frame.height * 0.5};
 
         this.origin = [this.mapPane.cx, this.mapPane.cy];
+    }
+
+    setMapMuting(muting) {
+        if (this.muting == muting)
+            return -1;
+        this.muting = muting;
+        if (this.newMap) {
+            this.newMap.muted = this.muting;
+            this.newMap.view.draw(0);
+            return 1;
+        }
+        return 0;
     }
 
     updateDevices(func) {
@@ -407,7 +420,7 @@ class View {
             if (!self.escaped && self.draggingFrom && self.converging && convergent_method)
                 mapper.converge(self.draggingFrom.key, self.converging, convergent_method);
             else if (self.draggingFrom && self.snappingTo)
-                mapper.map(self.draggingFrom.key, self.snappingTo.key);
+                mapper.map(self.draggingFrom.key, self.snappingTo.key, {'muted': self.muting});
             self._unsnap_to_map();
             self.draggingFrom = null;
             if (self.newMap) {
@@ -435,7 +448,8 @@ class View {
                             'srcs': [sig],
                             'dst': {'position': {x: x, y: y, vx: 0, vy: 0}, 'device': {'hidden' : false}, 'view': {}},
                             'selected': true,
-                            'hidden': false
+                            'hidden': false,
+                            'muted': self.muting
                         };
                     self.newMap.view = new self.mapPainter(self.newMap, self.canvas,
                                                            self.frame, self.graph);
@@ -760,7 +774,9 @@ class View {
                 {
                     'srcs': [self.draggingFrom],
                     'dst': {position: {x: 0, y: 0, vx: 0, vy: 0}},
-                    'selected': true
+                    'selected': true,
+                    'hidden': false,
+                    'muted': self.muting
                 };
                 self.newMap.view = new self.mapPainter(self.newMap, self.canvas,
                                                        self.frame, self.graph);
@@ -830,7 +846,7 @@ class View {
                             if (convergent_method !== null && self.snapping_to_map()) 
                                 mapper.converge(src.id, self.converging, convergent_method);
                             else if (src && src.id && dst && dst.id) 
-                                mapper.map(src.id, dst.id);
+                                mapper.map(src.id, dst.id, {'muted': self.muting});
                         }
                         // clean up
                         self.tables.left.highlightRow(null, true);

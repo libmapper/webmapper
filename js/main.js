@@ -323,6 +323,10 @@ function initMapPropertiesCommands() {
         mapProperties.updateMapProperties();
     });
 
+    $("#container").on("toggleMapMuting", function(e) {
+        mapProperties.toggleMapMuting();
+    });
+
     // updated the properties for a specific map
     $("#container").on("updateMapPropertiesFor", function(e, key) {
         mapProperties.updateMapPropertiesFor(key);

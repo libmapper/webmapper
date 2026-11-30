@@ -99,6 +99,8 @@ class MapProperties {
     });
 
     $("body").on("keydown", function (e) {
+      if (e.repeat)
+        return;
       if (self.editor.hasFocus() == true) {
         switch (e.which) {
           case 27:
@@ -138,59 +140,41 @@ class MapProperties {
         self.view.curveEditor.apply();
       }
       let selected = self.graph.maps.filter((m) => m.selected);
-      switch (e.which) {
-        case 67: {
-          // 'C'
-          if (!selected || !selected.size())
-            break;
-          self.view.showCurveEditor(
-            self.getCurveProperties(),
-            function (expr, c) {
-              self.setMapProperty("expr", expr);
-              self.setMapProperty("curve", c);
+        if (selected && selected.size()) {
+            switch (e.which) {
+                case 67: { // 'C'
+                    self.view.showCurveEditor(
+                                              self.getCurveProperties(),
+                                              function (expr, c) {
+                                                  self.setMapProperty("expr", expr);
+                                                  self.setMapProperty("curve", c);
+                                              }
+                                              );
+                    break;
+                }
+                case 68: // 'D'
+                    self.setMapProperty("process_loc", "dst");
+                    break;
+                case 69: // 'E'
+                    e.preventDefault();
+                    e.stopPropagation();
+                    self.editor.focus();
+                    self.view.isCodeMirror = true;
+                    break;
+                case 73: // 'I'
+                    self.setMapProperty("use_inst", null);
+                    break;
+                case 83: // 'S'
+                    self.setMapProperty("process_loc", "src");
+                    break;
+                case 84: // 'T'
+                    self.setMapProperty("protocol", "TCP");
+                    break;
+                case 85: // 'U'
+                    self.setMapProperty("protocol", "UDP");
+                    break;
             }
-          );
-          break;
         }
-        case 68: // 'D'
-          if (!selected || !selected.size())
-            break;
-          self.setMapProperty("process_loc", "dst");
-          break;
-        case 69: // 'E'
-          if (!selected || !selected.size())
-              break;
-          e.preventDefault();
-          e.stopPropagation();
-          self.editor.focus();
-          self.view.isCodeMirror = true;
-          break;
-        case 73: // 'I'
-          if (!selected || !selected.size())
-            break;
-          self.setMapProperty("use_inst", null);
-          break;
-        case 77: // 'M'
-          if (!selected || !selected.size())
-            break;
-          self.setMapProperty("muted", null);
-          break;
-        case 83: // 'S'
-          if (!selected || !selected.size())
-            break;
-          self.setMapProperty("process_loc", "src");
-          break;
-        case 84: // 'T'
-          if (!selected || !selected.size())
-            break;
-          self.setMapProperty("protocol", "TCP");
-          break;
-        case 85: // 'U'
-          if (!selected || !selected.size())
-            break;
-          self.setMapProperty("protocol", "UDP");
-          break;
-      }
     });
 
     $(".expr_doc_link").click(function (e) {
@@ -335,6 +319,13 @@ class MapProperties {
     )
       return;
     this.setMapProperty(this.cachedProperty.key, this.cachedProperty.value);
+  }
+
+  toggleMapMuting() {
+    let selected = this.graph.maps.filter((m) => m.selected);
+    if (selected && selected.size()) {
+      this.setMapProperty("muted", null);
+    }
   }
 
   setMapProperty(key, value) {

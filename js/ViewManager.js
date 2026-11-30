@@ -352,6 +352,8 @@ class ViewManager
     _keyboard_handlers() {
         let self = this;
         $('body').on('keydown.list', function(e) {
+            if (e.repeat)
+                return;
             switch (e.which) {
                 case 8:
                 case 46:
@@ -362,7 +364,7 @@ class ViewManager
                     }
                     /* delete */
                     // do not allow 'delete' key to unmap in console view
-                    if (self.currentView == 'console')
+                    if (self.currentView == 'chord' || self.currentView == 'console')
                         break;
                     if (self.isCodeMirror)
                         break;
@@ -391,6 +393,24 @@ class ViewManager
                     }
                     self.views[self.currentView].escape();
                     deselectAllMaps(self.tables);
+                    break;
+                case 77: // 'M'
+                    if (self.isCodeMirror || self.currentView == 'chord' || self.currentView == 'console')
+                        break;
+                    if (!self.views[self.currentView].setMapMuting(true)) {
+                        $('#container').trigger("toggleMapMuting");
+                    }
+                    break;
+            }
+        });
+        $('body').on('keyup', function(e) {
+            if (e.repeat)
+                return;
+            switch (e.which) {
+                case 77: // 'M'
+                    if (self.isCodeMirror || self.currentView == 'chord' || self.currentView == 'console')
+                        break;
+                    self.views[self.currentView].setMapMuting(false);
                     break;
             }
         });
