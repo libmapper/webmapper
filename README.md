@@ -115,9 +115,9 @@ If a map or maps are selected, the *map property editor* becomes active. This pa
 
 ### Expression editor
 
-This mode allows the user to view and edit the expression used for processing values streaming on this map. Please refer to the libmapper [expression syntax documentation](./doc/expression_syntax.md) for more information.
+This mode allows the user to view and edit the expression used for processing values streaming on selected maps. Please refer to the libmapper [expression syntax documentation](./doc/expression_syntax.md) for more information.
 
-Changes to the map expression can be applied to the map by clicking on the `Apply` button to the left of the editor or by using the shortcut keys `Meta`+`Return`.
+Changes to the map expression can be applied by clicking on the `Apply` button to the left of the editor or by using the shortcut keys `Meta`+`Return`.
 
 <img style="padding:0px;vertical-align:middle" src="./doc/screenshots/expression_editor.png">
 
@@ -166,7 +166,7 @@ We have explored several alternative visualization and interaction techniques, w
 
 ### <img style="padding:0px;vertical-align:middle" src="./images/chord_icon_black.png" width="25px"> Chord view
 
-* Shortcut: `Command-1`
+* Shortcut: `Ctrl/Cmd`+`1`
 
 This view displays only devices and network links between them. It can be used to gain an overview of the mapping network. Hovering over a device or link representation will cause an information box to appear displaying additional metadata.
 
@@ -178,7 +178,7 @@ Devices can be "hidden" from the rest of the views by clicking on them. This wil
 
 ### <img style="padding:0px;vertical-align:middle" src="./images/list_icon_black.png" width="25px"> List view
 
-* Shortcut: `Command-2`
+* Shortcut: `Ctrl/Cmd`+`2`
 
 The primary view used in our mapping GUIs is based on the common structure of diagrams used to describe DMI mapping in the literature – a bipartite graph representation of the maps, in which sources of data appear on the left-hand side of the visualization and destinations (or "sinks") for data appear on the right.
 
@@ -190,7 +190,7 @@ The lists of source and destination signals are arranged hierarchically. Groups 
 
 ### <img style="padding:0px;vertical-align:middle" src="./images/grid_icon_black.png" width="25px"> Grid view
 
-* Shortcut: `Command-3`
+* Shortcut: `Ctrl/Cmd`+`3`
 
 In this view, `source` signals are listed along the left side of a grid, while `destination` signals are listed along the top. Maps connecting the signals are drawn as triangles at the intersection of their sources and destination, with the point of the triangle indicating the direction of dataflow: **up** for maps flowing from a signal in the left table to a signal in the top table, or **left** for maps flowing from the top to the left. In the case of maps involving only signals in one table, there is no intersection point and the maps are drawing using directed edges as in the **List View**.
 
@@ -203,7 +203,7 @@ The lists of source and destination signals are arranged hierarchically. Groups 
 
 ### <img style="padding:0px;vertical-align:middle" src="./images/canvas_icon_black.png" width="25px"> Canvas view
 
-* Shortcut: `Command-4`
+* Shortcut: `Ctrl/Cmd`+`4`
 
 The canvas view is loosely modeled after the UI for the application [Input Configurator (ICon)][ICon] by Pierre Dragecevic and Stéphane Huot. In this view, both input and output signals appear in a list on the left side, and can be dragged into the main canvas area.
 
@@ -218,7 +218,7 @@ The canvas view is loosely modeled after the UI for the application [Input Confi
 
 ### <img style="padding:0px;vertical-align:middle" src="./images/graph_icon_black.png" width="25px"> Graph view
 
-* Shortcut: `Command-5`
+* Shortcut: `Ctrl/Cmd`+`5`
 
 The graph view plots signals on a 2D graph, with x and y axes chosen by the
 user from the signals' properties. Interestingly, some signal properties
@@ -234,7 +234,7 @@ may have more than one location on the graph.
 
 ### <img style="padding:0px;vertical-align:middle" src="./images/hive_icon_black.png" width="25px"> Hive plot view
 
-* Shortcut: `Command-6`
+* Shortcut: `Ctrl/Cmd`+`6`
 
 In this view, each device is given its own axis arranged radially. Signals belonging to a device are displayed as nodes distributed evenly along the device axis.
 
@@ -242,7 +242,7 @@ In this view, each device is given its own axis arranged radially. Signals belon
 
 ### <img style="padding:0px;vertical-align:middle" src="./images/parallel_icon_black.png" width="25px"> Parallel coordinate view
 
-* Shortcut: `Command-7`
+* Shortcut: `Ctrl/Cmd`+`7`
 
 In this view, each device is given its own axis arranged vertically in parallel. Signals belonging to a device are displayed as nodes distributed evenly along the device axis.
 
@@ -250,7 +250,7 @@ In this view, each device is given its own axis arranged vertically in parallel.
 
 ### <img style="padding:0px;vertical-align:middle" src="./images/console_icon_black.png" width="25px"> Console view
 
-* Shortcut: `Command-8`
+* Shortcut: `Ctrl/Cmd`+`8`
 
 This view presents a "console" for performing text-based interaction with the mapping network.
 
